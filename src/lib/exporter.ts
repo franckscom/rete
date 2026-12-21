@@ -64,7 +64,7 @@ export async function exportJson(ws: string, wsName: string, isDemo: boolean) {
 type Cell = { value: string | number | null; fontWeight?: 'bold' } | null;
 
 async function writeXlsx(sheets: { name: string; rows: (string | number | null)[][] }[], file: string) {
-  const { default: writeXlsxFile } = await import('write-excel-file');
+  const { default: writeXlsxFile } = await import('write-excel-file/browser');
   const data = sheets.map(s => s.rows.map((r, i) => r.map(v => ({ value: v ?? null, ...(i === 0 ? { fontWeight: 'bold' } : {}) }) as Cell)));
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const blob = await (writeXlsxFile as any)(data, { sheets: sheets.map(s => s.name), stickyRowsCount: 1 });

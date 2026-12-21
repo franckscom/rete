@@ -36,7 +36,7 @@ export function CustomFieldsEditor({ object, values, onClose, onSave }: {
           : <Field key={f.key} label={f.label}>
             {f.type === 'list'
               ? <Select value={String(v[f.key] ?? '')} empty="—" options={f.options.map(o => [o, o] as [string, string])} onChange={x => set(f.key, x || null)} />
-              : <input class="input" type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'link' ? 'url' : 'text'}
+              : <input class="input" {...({ type: f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'link' ? 'url' : 'text' } as object)}
                 value={String(v[f.key] ?? '')}
                 onInput={e => { const s = (e.target as HTMLInputElement).value; set(f.key, f.type === 'number' ? (s === '' ? null : Number(s)) : s || null); }} />}
           </Field>

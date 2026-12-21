@@ -167,11 +167,6 @@ export function Field({ label, children, hint }: { label: string; children: Comp
   );
 }
 
-export function TextInput(props: JSX.HTMLAttributes<HTMLInputElement> & { value: string; onValue: (v: string) => void }) {
-  const { onValue, ...rest } = props;
-  return <input class="input" {...rest} value={props.value} onInput={e => onValue((e.target as HTMLInputElement).value)} />;
-}
-
 /** Menu déroulant attaché à un bouton. */
 export function Menu({ trigger, children, align = 'left' }: {
   trigger: (open: () => void, isOpen: boolean) => ComponentChildren; children: (close: () => void) => ComponentChildren; align?: 'left' | 'right';

@@ -1,7 +1,7 @@
 // Écritures courantes, toutes tolérantes au hors-ligne.
 import { write, cacheGet, cachePut } from './offline';
 import { sb, check } from './supabase';
-import { uuid, todayISO } from './norm';
+import { uuid, todayISO, normText } from './norm';
 import { wsId, toast } from './store';
 import type { Person } from './types';
 
@@ -71,9 +71,8 @@ export async function snoozeCheckin(personId: string, days: number) {
 
 export async function findOrCreateOrg(name: string): Promise<string> {
   const ws = wsId();
-  const { normText } = await import('./norm');
   const existing = check(await sb.from('organizations').select('id').eq('workspace_id', ws).eq('name_norm', normText(name)).is('archived_at', null).limit(1));
-  if (existing.length) return existing[0].id as string;
+  if (existing?.length) return existing[0].id as string;
   const id = uuid();
   await write({ table: 'organizations', op: 'insert', values: { id, workspace_id: ws, name: name.trim() } });
   return id;

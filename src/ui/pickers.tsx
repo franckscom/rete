@@ -10,7 +10,7 @@ function Picker({ table, placeholder, onPick, allowCreate, exclude }: {
 }) {
   const [q, setQ] = useState('');
   const [hits, setHits] = useState<Hit[]>([]);
-  const t = useRef<number>();
+  const t = useRef<number | undefined>(undefined);
   useEffect(() => {
     clearTimeout(t.current);
     if (!q.trim()) { setHits([]); return; }
