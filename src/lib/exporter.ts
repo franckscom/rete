@@ -61,15 +61,16 @@ export async function exportJson(ws: string, wsName: string, isDemo: boolean) {
 }
 
 // ---- Excel ---------------------------------------------------------------------
-type Cell = { value: string | number | null; fontWeight?: 'bold' } | null;
-
 async function writeXlsx(sheets: { name: string; rows: (string | number | null)[][] }[], file: string) {
   const { default: writeXlsxFile } = await import('write-excel-file/browser');
-  const data = sheets.map(s => s.rows.map((r, i) => r.map(v => ({ value: v ?? null, ...(i === 0 ? { fontWeight: 'bold' } : {}) }) as Cell)));
+  const payload = sheets.map(s => ({
+    sheet: s.name.slice(0, 31),
+    stickyRowsCount: 1,
+    data: s.rows.map((r, i) => r.map(v => (v === null || v === '' ? null : { value: v, ...(i === 0 ? { fontWeight: 'bold' as const } : {}) }))),
+  }));
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const blob = await (writeXlsxFile as any)(data, { sheets: sheets.map(s => s.name), stickyRowsCount: 1 });
-  if (blob instanceof Blob) download(file, blob);
-  else await (writeXlsxFile as any)(data, { sheets: sheets.map(s => s.name), fileName: file });
+  const blob = await (writeXlsxFile as any)(payload).toBlob();
+  download(file, blob);
 }
 
 export async function exportRowsXlsx<T>(rows: T[], cols: Col<T>[], base: string) {

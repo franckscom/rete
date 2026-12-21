@@ -113,7 +113,7 @@ export function PersonPage({ id }: { id: string }) {
           </div>
           <div class="col" style={{ alignItems: 'flex-end', gap: '6px' }}>
             <Strength value={p.link_strength} onChange={v => save({ link_strength: v })} />
-            <span class="xs muted">Dernier échange {relDays(p.last_interaction_at)}</span>
+            <span class="xs muted">Dernier échange : {relDays(p.last_interaction_at)}</span>
             {p.next_task_due && <span class={'xs ' + (p.next_task_due < todayISO() ? 'due-late' : 'muted')}>Prochaine action : {fmtDate(p.next_task_due)}</span>}
           </div>
         </div>

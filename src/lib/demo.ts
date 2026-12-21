@@ -189,11 +189,12 @@ export function testCsv(n = 5000): string {
     }
     const it = r() > 0.45;
     const first = it ? pick(IT_FIRST) : pick(FR_FIRST);
-    const last = it ? pick(IT_LAST) : pick(FR_LAST);
+    // Noms composés et villes variées : les seuls doublons du fichier sont les doublons voulus (ou presque).
+    const last = it ? `${pick(IT_LAST)}${r() < 0.7 ? ' ' + pick(IT_LAST) : ''}` : `${pick(FR_LAST)}${r() < 0.7 ? '-' + pick(FR_LAST) : ''}`;
     const org = `${pick(it ? ['Hotel', 'Agenzia', 'Viaggi', 'Tour'] : ['Hôtel', 'Agence', 'Voyages', 'Maison'])} ${pick(['Aurora', 'Belvedere', 'Les Pins', 'Mare Blu', 'Garonne', 'Etna', 'Corallo', 'Capitole', 'Zagara', 'Ortigia'])} ${i % 400}`;
     const slug = normText(`${first}.${last}.${i}`).replace(/[^a-z0-9.]+/g, '');
     rows.push([first, last, `${slug}@test-import.example`, it ? `+39 320 000 ${String(i).padStart(4, '0')}` : `+33 6 39 98 ${String(i % 100).padStart(2, '0')} ${String(Math.floor(i / 100) % 100).padStart(2, '0')}`,
-      org, pick(['Directeur', 'Responsable groupes', 'Guide', 'Gérante', 'Booking']), it ? pick(['Palermo', 'Catania', 'Siracusa']) : pick(['Toulouse', 'Albi', 'Nîmes']), it ? 'Italia' : 'France', pick(['', 'groupes', 'premium'])]);
+      org, pick(['Directeur', 'Responsable groupes', 'Guide', 'Gérante', 'Booking']), it ? pick(['Palermo', 'Catania', 'Siracusa', 'Trapani', 'Ragusa', 'Noto', 'Cefalù', 'Agrigento']) : pick(['Toulouse', 'Albi', 'Nîmes', 'Montpellier', 'Carcassonne', 'Perpignan', 'Rodez', 'Castres']), it ? 'Italia' : 'France', pick(['', 'groupes', 'premium'])]);
   }
   for (const r2 of rows) lines.push(r2.map(c => /[;"\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(';'));
   return lines.join('\n');

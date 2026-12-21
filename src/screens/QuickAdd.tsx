@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { activeSegments, fail, toast, bump } from '../lib/store';
 import { createPerson, findOrCreateOrg, linkPersonOrg } from '../lib/actions';
 import { parseBlock, isPersonalEmail, type Proposal } from '../lib/parse';
-import { splitName, todayISO, normPhone } from '../lib/norm';
+import { splitName, todayISO, normPhone, normCountry } from '../lib/norm';
 import { COUNTRY_LANG, COUNTRY_TZ, COUNTRIES, lbl } from '../lib/labels';
 import { go } from '../lib/router';
 import type { ContactItem } from '../lib/types';
@@ -44,7 +44,8 @@ export function QuickAdd({ onClose }: { onClose: () => void }) {
         if (p.field === 'linkedin') contacts.push({ kind: 'linkedin', value: p.value, source: src, date: todayISO() });
         if (p.field === 'site') contacts.push({ kind: 'site', value: p.value, source: src, date: todayISO() });
       }
-      const country = get('country') ?? null;
+      const rawCountry = get('country');
+      const country = rawCountry ? normCountry(rawCountry) ?? null : null;
       const id = await createPerson({
         first_name: first, last_name: last, origin: context.trim() || null, met_on: todayISO(), segment_ids: seg, contacts,
         city: get('city') ?? null, country, contact_language: country ? COUNTRY_LANG[country] ?? null : null,

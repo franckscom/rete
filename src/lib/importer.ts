@@ -14,9 +14,8 @@ export async function readFile(file: File): Promise<Sheet> {
   const lower = name.toLowerCase();
   if (lower.endsWith('.vcf') || lower.endsWith('.vcard')) return { ...parseVcards(await file.text()), fileName: name, kind: 'vcf' };
   if (lower.endsWith('.xlsx') || lower.endsWith('.xls')) {
-    const { default: readXlsx } = await import('read-excel-file/browser');
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const data = (await (readXlsx as any)(file)) as unknown[][];
+    const { readSheet } = await import('read-excel-file/browser');
+    const data = (await readSheet(file)) as unknown[][];
     const rows = data.map(r => r.map(c => c === null || c === undefined ? '' : c instanceof Date ? c.toISOString().slice(0, 10) : String(c)));
     return { ...headerDetect(rows), fileName: name, kind: 'xlsx' };
   }
@@ -285,7 +284,8 @@ export async function buildPlan(ws: string, items: Incoming[], invalid: number[]
     }
     if (m) {
       plan.matches.set(i, m);
-      plan.decisions.set(i, 'merge');
+      // Doublon certain : fusion proposée. Probable (homonyme possible) : les deux fiches sont gardées sauf choix contraire.
+      plan.decisions.set(i, m.kind === 'certain' ? 'merge' : 'keep');
     } else {
       // Nouvelle fiche : elle sert de cible aux lignes suivantes du même fichier (doublons internes).
       const id = uuid();
@@ -355,11 +355,26 @@ export async function runImport(plan: Plan, o: RunOptions, onProgress: (msg: str
     if (it.org_name) links.push({ id: uuid(), workspace_id: o.ws, person_id: id, org_id: orgIds.get(it.org_norm), job_title: it.job_title || null });
   });
   // Les fusions vers une fiche créée par ce même lot se font avant l'insertion.
+  // Même règle sans perte : les valeurs différentes vont dans l'historique de la nouvelle fiche.
   const created = new Map(toCreate.map(r => [r.id as string, r]));
+  const internalHistory: Record<string, unknown>[] = [];
+  let mergedInternal = 0;
   for (const [target, its] of [...merges.entries()]) {
     const row = created.get(target);
     if (!row) continue;
-    for (const it of its) mergeInto(row as unknown as Person, it, o, null);
+    const conflicts: string[] = [];
+    for (const it of its) {
+      conflicts.push(...mergeInto(row as unknown as Person, it, o, null));
+      mergedInternal++;
+      const oid = it.org_name ? orgIds.get(it.org_norm) : undefined;
+      if (oid && !links.some(l => l.person_id === target && l.org_id === oid)) {
+        links.push({ id: uuid(), workspace_id: o.ws, person_id: target, org_id: oid, job_title: it.job_title || null });
+      }
+    }
+    internalHistory.push({
+      id: uuid(), workspace_id: o.ws, person_id: target, kind: 'systeme',
+      summary: `${its.length} ligne(s) en double dans l’import « ${o.fileName} » fusionnée(s) dans cette fiche.` + (conflicts.length ? `\nValeurs différentes non reprises, gardées ici :\n${conflicts.map(x => '· ' + x).join('\n')}` : ''),
+    });
     merges.delete(target);
   }
   let done = 0;
@@ -378,7 +393,7 @@ export async function runImport(plan: Plan, o: RunOptions, onProgress: (msg: str
   // 3. Fusions sans perte avec les fiches existantes.
   const targets = [...merges.keys()];
   const history: Record<string, unknown>[] = [];
-  let merged = 0;
+  let merged = mergedInternal;
   for (let i = 0; i < targets.length; i += 200) {
     const slice = targets.slice(i, i + 200);
     const rows = check(await c.from('people').select('*').in('id', slice)) as Person[];
@@ -410,6 +425,7 @@ export async function runImport(plan: Plan, o: RunOptions, onProgress: (msg: str
     done += slice.length;
     onProgress('Fusion des doublons', 5 + Math.round((done / total) * 90));
   }
+  history.push(...internalHistory);
   for (let i = 0; i < history.length; i += 500) check(await c.from('interactions').insert(history.slice(i, i + 500)));
 
   const report = { created: toCreate.length, merged, skipped, suppressed: plan.suppressed.length, invalid: plan.invalid.length, orgsCreated: newOrgs.length };

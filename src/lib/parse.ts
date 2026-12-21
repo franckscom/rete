@@ -44,7 +44,7 @@ export function parseBlock(text: string, defaultCountry = 'FR'): Proposal[] {
       add('city', 'Ville', titleCase(cp[2].replace(/\b(cedex|pa|ct|me|tp|ag|rg|sr|en|cl)\b.*$/i, '').trim()));
       used.add(i);
     } else if (ADDRESS.test(l) && /\d/.test(l)) used.add(i);
-    const c = normCountry(l);
+    const c = normCountry(l) ?? normCountry(l.split(/[,–·|]/).pop());
     if (c) { add('country', 'Pays', c); used.add(i); }
   });
 

@@ -112,7 +112,7 @@ export function Today() {
                   </button>
                   <div class="grow" style={{ cursor: 'pointer' }} onClick={() => go('p/' + c.id)}>
                     <div class="strong ellipsis">{c.full_name}{c.primary_org_name ? <span class="muted"> · {c.primary_org_name}</span> : null}</div>
-                    <div class="small muted">{lbl(FREQUENCY, c.checkin_frequency)} · dernier échange {relDays(c.last_interaction_at)}</div>
+                    <div class="small muted">{lbl(FREQUENCY, c.checkin_frequency)} · dernier échange : {relDays(c.last_interaction_at)}</div>
                   </div>
                   <Menu align="right" trigger={(o) => <button class="btn ghost sm icon" onClick={o} aria-label="Reporter"><Icon name="clock" /></button>}>
                     {(close) => [7, 30, 90].map(d => (

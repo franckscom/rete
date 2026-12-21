@@ -75,7 +75,7 @@ p { margin: 0; }
 .tabbar { display: none; }
 .fab {
   position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: 40; width: 56px; height: 56px; border-radius: 50%;
-  border: 0; background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow-md); display: grid; place-items: center; cursor: pointer;
+  border: 0; background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow-md); display: none; place-items: center; cursor: pointer;
 }
 .fab:hover { filter: brightness(1.06); }
 
@@ -93,7 +93,7 @@ p { margin: 0; }
   }
   .tabbar a[aria-current="page"] { color: var(--accent); font-weight: 600; }
   .tabbar .dot { position: absolute; top: 6px; left: 55%; min-width: 16px; height: 16px; border-radius: 8px; background: var(--accent); color: var(--accent-text); font-size: 10px; display: grid; place-items: center; padding: 0 4px; }
-  .fab { bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom)); right: var(--space-4); }
+  .fab { display: grid; bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom)); right: var(--space-4); }
 }
 
 /* ---- Boutons et champs ------------------------------------------------------ */

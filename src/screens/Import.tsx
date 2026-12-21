@@ -180,6 +180,7 @@ export function ImportScreen() {
             {dups.length > 0 && (
               <div class="card">
                 <div class="card-h"><h3 class="grow">Doublons à trancher</h3>
+                  <button class="btn sm" onClick={() => setAll('merge', 'certain')}>Fusionner les certains</button>
                   <button class="btn sm" onClick={() => setAll('merge')}>Tout fusionner</button>
                   <button class="btn sm" onClick={() => setAll('skip')}>Tout ignorer</button>
                 </div>
@@ -210,7 +211,7 @@ export function ImportScreen() {
                       })}
                     </tbody>
                   </table>
-                  {dups.length > 500 && <p class="small muted card-b">Les {dups.length - 500} autres doublons suivent les boutons « Tout fusionner » ou « Tout ignorer » (fusion par défaut).</p>}
+                  {dups.length > 500 && <p class="small muted card-b">Les {dups.length - 500} autres doublons suivent les boutons « Tout fusionner » ou « Tout ignorer » (certains fusionnés, probables gardés par défaut).</p>}
                 </div>
               </div>
             )}
