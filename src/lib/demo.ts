@@ -52,7 +52,7 @@ const TITLES: Record<string, string[]> = {
   guide_independant: ['Guide', 'Guide naturaliste'],
   pme: ['Dirigeante', 'Dirigeant', 'Responsable export', 'Responsable marketing', 'Chargée de communication'],
   institution_culturelle: ['Directrice', 'Responsable des publics', 'Chargé de mécénat'],
-  universite: ['Maîtresse de conférences', 'Responsable des stages'],
+  universite: ['Maîtresse de conférences', 'Responsable des relations internationales'],
   collectivite: ['Chargée de mission', 'Directeur'],
   association: ['Chargé de mission', 'Présidente'],
   autre: ['Gérant', 'Responsable'],
