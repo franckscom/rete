@@ -1,0 +1,112 @@
+/*
+ * Rete · jeu de réglages visuels unique.
+ * Couleurs, polices, tailles, rayons et espacements de toute l'interface sont ici.
+ * Pour tester une variante : changer les valeurs de ce fichier, rien d'autre.
+ * Base : design system « Franckscom » (paper, ink, body-text, copper, cocoa, sand, mist).
+ */
+:root {
+  color-scheme: light;
+
+  /* Charte Franckscom (thème clair) */
+  --paper: #ffffff;
+  --ink: #000000;
+  --body-text: #5e5e5c;
+  --copper: #c1854e;      /* accent, 24px et plus ou 18,7px gras */
+  --cocoa: #724632;       /* accent pour le petit texte et les boutons */
+  --sand: #c8a97b;        /* formes seulement */
+  --mist: #c8d1d9;        /* séparateurs */
+  --mist-panel: rgba(200, 209, 217, 0.19);
+
+  /* Rôles d'interface */
+  --bg: #fbfaf8;
+  --surface: var(--paper);
+  --surface-2: #f5f3ef;
+  --panel: var(--mist-panel);
+  --text: #1c1a17;
+  --text-strong: var(--ink);
+  --text-muted: var(--body-text);
+  --border: #e4e0da;
+  --border-strong: #cfc8bf;
+  --accent: var(--cocoa);
+  --accent-text: #ffffff;
+  --accent-soft: #f4ebe3;
+  --accent-line: var(--copper);
+  --focus: #9a5f36;
+  --danger: #a3261e;
+  --danger-soft: #fbeceb;
+  --warning: #8a5a00;
+  --warning-soft: #fdf3dc;
+  --success: #2f6b3a;
+  --success-soft: #e8f3ea;
+  --info-soft: #eef2f5;
+  --demo: #6d3fa0;
+  --demo-text: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(28, 26, 23, 0.06);
+  --shadow-md: 0 6px 24px rgba(28, 26, 23, 0.10);
+  --overlay: rgba(28, 26, 23, 0.38);
+
+  /* Typographie : une seule famille, hiérarchie par la graisse et l'italique */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-brand: var(--font-sans);
+  --fs-xs: 12px;
+  --fs-sm: 13.33px;
+  --fs-md: 14.7px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --lh: 1.4;
+
+  /* Formes et espaces */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+  --sidebar-w: 232px;
+  --topbar-h: 56px;
+  --tabbar-h: 60px;
+  --row-h: 44px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171513;
+  --ink: #f6f1ea;
+  --body-text: #bdb6ad;
+  --copper: #d9a06b;
+  --cocoa: #e0ae7e;
+  --mist: #3a3f44;
+  --mist-panel: rgba(200, 209, 217, 0.06);
+
+  --bg: #12110f;
+  --surface: #1b1916;
+  --surface-2: #24211d;
+  --text: #ece6de;
+  --text-strong: var(--ink);
+  --text-muted: var(--body-text);
+  --border: #332f2a;
+  --border-strong: #4a443c;
+  --accent: #e0ae7e;
+  --accent-text: #1b1310;
+  --accent-soft: #33261c;
+  --accent-line: var(--copper);
+  --focus: #f0c49a;
+  --danger: #ff9b8f;
+  --danger-soft: #3a1d1a;
+  --warning: #f1c36b;
+  --warning-soft: #352a12;
+  --success: #8fd19c;
+  --success-soft: #1a2e1e;
+  --info-soft: #1f252a;
+  --demo: #b48be6;
+  --demo-text: #1a1022;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.5);
+  --overlay: rgba(0, 0, 0, 0.6);
+}
+/* Le thème « auto » est résolu par l'app (data-theme posé selon le système). */
