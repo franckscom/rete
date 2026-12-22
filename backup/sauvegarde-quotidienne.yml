@@ -1,0 +1,47 @@
+# Modèle de workflow pour le dépôt PRIVÉ franckscom/rete-sauvegardes : .github/workflows/sauvegarde.yml
+# Secrets à créer dans ce dépôt privé : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, BACKUP_PASSPHRASE.
+name: Sauvegarde quotidienne Rete
+on:
+  schedule:
+    - cron: '17 2 * * *'   # 2 h 17 UTC chaque nuit
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: sauvegarde
+jobs:
+  sauvegarde:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Récupérer les scripts publics de Rete
+        uses: actions/checkout@v4
+        with:
+          repository: franckscom/rete
+          ref: main
+          path: rete
+          sparse-checkout: backup
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exporter, compresser, chiffrer
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          node rete/backup/sauvegarde.mjs nouveau
+          f=$(ls nouveau/*.enc)
+          mkdir -p quotidien
+          mv "$f" "quotidien/$(date -u +%Y-%m-%d)_$(basename "$f")"
+          bash rete/backup/rotation.sh .
+          rm -rf nouveau rete
+      - name: Déposer dans le dépôt privé
+        run: |
+          git config user.name "rete-sauvegarde"
+          git config user.email "actions@users.noreply.github.com"
+          # Historique remplacé à chaque fois : les sauvegardes sorties de la rotation disparaissent vraiment.
+          git checkout -q --orphan rotation
+          git add -A
+          git commit -q -m "Sauvegarde $(date -u +%Y-%m-%d)"
+          git branch -M main
+          git push -q -f origin main
